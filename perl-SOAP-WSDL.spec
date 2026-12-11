@@ -6,12 +6,12 @@
 %define		pnam	WSDL
 Summary:	SOAP::WSDL - SOAP with WSDL support
 Name:		perl-SOAP-WSDL
-Version:	2.00.10
-Release:	4
+Version:	3.004
+Release:	1
 License:	GPL
 Group:		Development/Languages/Perl
 Source0:	http://www.cpan.org/modules/by-module/%{pdir}/%{pdir}-%{pnam}-%{version}.tar.gz
-# Source0-md5:	c3f97ffae56881be65907ee9b4efa222
+# Source0-md5:	50328939d300de2630115c5e0e06a902
 URL:		http://soap-wsdl.sourceforge.net/
 BuildRequires:	perl-Class-Std-Fast
 BuildRequires:	perl-Module-Build
@@ -55,6 +55,8 @@ install -d $RPM_BUILD_ROOT%{_examplesdir}/%{name}-%{version}
 
 %{__make} install \
 	DESTDIR=$RPM_BUILD_ROOT
+
+%{__rm} $RPM_BUILD_ROOT%{perl_vendorlib}/SOAP/test_html.pl
 cp -a example/* $RPM_BUILD_ROOT%{_examplesdir}/%{name}-%{version}
 
 # don't package .pod
